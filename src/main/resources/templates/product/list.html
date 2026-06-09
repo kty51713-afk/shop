@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>상품 관리 시스템</title>
+    <style>
+        /* 기존 스타일 유지 */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            color: #222222;
+        }
+
+        .admin-container {
+            max-width: 1200px; /* 이미지 추가로 전체 너비를 조금 넓혔습니다 */
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .admin-header {
+            border-bottom: 2px solid #222222;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .admin-header h2 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: bold;
+            color: #222222;
+        }
+
+        .admin-header p {
+            margin: 5px 0 0 0;
+            color: #666666;
+            font-size: 14px;
+        }
+
+        .btn-black {
+            background-color: #222222;
+            color: #ffffff;
+            border: 1px solid #222222;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background-color 0.2s;
+        }
+
+        .btn-black:hover {
+            background-color: #444444;
+            border-color: #444444;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            border-top: 1px solid #222222;
+            margin-top: 10px;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .admin-table th {
+            background-color: #f4f4f4;
+            color: #222222;
+            font-weight: bold;
+            padding: 15px 10px;
+            border-bottom: 1px solid #cccccc;
+        }
+
+        .admin-table td {
+            padding: 15px 10px;
+            border-bottom: 1px solid #eeeeee;
+            color: #333333;
+            vertical-align: middle; /* 이미지 정렬을 위해 수직 중앙 정렬 추가 */
+        }
+
+        .admin-table tbody tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .text-left { text-align: left; padding-left: 20px !important; }
+        .text-right { text-align: right; padding-right: 20px !important; }
+        .fw-bold { font-weight: bold; color: #222222; }
+
+        .btn-action {
+            background-color: #ffffff;
+            color: #222222;
+            border: 1px solid #cccccc;
+            padding: 5px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin: 0 2px;
+        }
+
+        .btn-action:hover {
+            border-color: #222222;
+            background-color: #f4f4f4;
+        }
+
+        .btn-delete {
+            color: #d9534f;
+            border-color: #d9534f;
+        }
+
+        .btn-delete:hover {
+            color: #ffffff;
+            background-color: #d9534f;
+        }
+
+        .no-data {
+            padding: 60px 0 !important;
+            color: #888888;
+            font-size: 15px;
+        }
+
+        /* 📸 [추가] 상품 이미지 썸네일 전용 스타일 */
+        .thumb-box {
+            width: 60px;
+            height: 60px;
+            border: 1px solid #eeeeee;
+            border-radius: 4px;
+            overflow: hidden;
+            background-color: #f9f9f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+
+        .thumb-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .no-img-text {
+            font-size: 11px;
+            color: #aaaaaa;
+        }
+
+        .productpage {
+            text-align: center;
+            margin: 30px auto;
+            font-size: 15px;
+        }
+
+        .page-link {
+            color: #222222;
+            text-decoration: none;
+            margin: 0 10px;
+            display: inline-block;
+        }
+
+        .page-link:hover {
+            text-decoration: underline;
+        }
+
+        .page-link.current-active {
+            color: #1a42cc;
+            font-weight: normal;
+        }
+    </style>
+</head>
+<body>
+
+<div class="admin-container">
+    
+    <div class="admin-header">
+        <div>
+            <h2>상품 관리 시스템</h2>
+            <p>데이터베이스 마스터 테이블에 등록된 실시간 상품 목록입니다.</p>
+        </div>
+        <div>
+            <a href="/" class="btn-action" style="padding: 9px 15px; margin-right: 5px;">사용자 홈 이동</a>
+            <a th:href="@{/product/register}" class="btn-black">+ 신규 상품 등록</a>
+        </div>
+    </div>
+    
+    <div class="table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th style="width: 120px;">상품 코드</th>
+                    <!-- 💡 1. 상단 헤더에 이미지 컬럼 항목 추가 -->
+                    <th style="width: 100px;">이미지</th>
+                    <th class="text-left">상품명</th>
+                    <th style="width: 180px;" class="text-right">상품 설명</th>
+                    <th style="width: 130px;">현재 재고</th>
+                    <th style="width: 160px;">관리 기능</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="product : ${productList}">
+                    <td style="color: #888888;" th:text="${product.proId}">1</td>
+                    
+                    <!-- 💡 2. 상품 이미지 출력 레이아웃 추가 -->
+                    <td>
+                        <div class="thumb-box">
+                            <!-- 💡 1. 이미지 리스트가 존재하고, 최소 1개 이상 파일이 등록되어 있을 때 -->
+                            <img th:if="${product.productflist != null and !#lists.isEmpty(product.productflist)}" 
+                                th:src="@{/download/{id}(id=${product.productflist[0].savedName})}" 
+                                alt="상품 대표 이미지">
+                            
+                            <!-- 💡 2. 등록된 이미지가 아예 없는 상품일 경우 -->
+                            <span th:unless="${product.productflist != null and !#lists.isEmpty(product.productflist)}" 
+                                class="no-img-text">No Image</span>
+                        </div>
+                    </td>
+                    <td class="text-left fw-bold" th:text="${product.proName}">상품명</td>
+                    <td class="text-right" th:text="${product.proDes}">상품 설명</td> <!-- 가격 데이터 바인딩 위치 교정 (클래스 매칭) -->
+                    <td>
+                        <span th:text="${product.proCnt + ' 개'}">0 개</span>
+                    </td>
+                    <td>
+                        <a th:href="@{/product/edit/{id}(id=${product.proId})}" class="btn-action">수정</a>
+                        <a th:href="@{/product/delete/{id}/{page}(id=${product.proId},page=${pageVO.page})}" class="btn-action btn-delete" 
+                           onclick="return confirm('정말 이 상품을 삭제하시겠습니까?');">삭제</a>
+                    </td>
+                </tr>
+                
+                <tr th:if="${#lists.isEmpty(productList)}">
+                    <!-- 💡 3. 이미지 칸이 생겨 컬럼 수가 늘어났으므로 colspan을 5에서 6으로 확장 조정 -->
+                    <td colspan="6" class="no-data">
+                        현재 시스템에 등록된 상품이 존재하지 않습니다.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="productpage" th:if="${pageVO != null}">
+        <a th:if="${pageVO.prev}"
+           th:href="@{/product/list(page=${pageVO.startPage - 1})}"
+           class="page-link">이전</a>
+        
+        <th:block th:with="
+            start=${pageVO.startPage > 0 ? pageVO.startPage : 1}, 
+            end=${pageVO.endPage >= start ? pageVO.endPage : start}">
+            
+            <th:block th:each="num : ${#numbers.sequence(start, end)}">
+                <a th:href="@{/product/list(page=${num})}"
+                   th:text="${num}"
+                   th:classappend="${num == pageVO.page} ? 'current-active' : ''"
+                   class="page-link">1</a>
+            </th:block>
+        </th:block>
+
+        <a th:if="${pageVO.next}"
+           th:href="@{/product/list(page=${pageVO.endPage + 1})}"
+           class="page-link">다음</a>
+    </div>
+
+</div>
+
+</body>
+</html>

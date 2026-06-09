@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>문의글 작성</title>
+
+    <!-- 기존 스타일시트 그대로 유지 -->
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/board.css}">
+</head>
+
+<body>
+
+    <!-- 상단 헤더 레이아웃 유지 -->
+    <div th:replace="layout/header :: headerFragment"></div>
+
+    <div class="container">
+
+        <div class="top-area">
+            <h2>문의하기</h2>
+        </div>
+
+        <!-- 
+          사용자가 입력한 데이터를 서버로 전송할 Form 태그입니다.
+          action: 데이터를 보낼 주소 (컨트롤러의 @PostMapping 주소와 일치해야 함)
+          method: 등록이므로 post 방식을 사용합니다.
+        -->
+        <form th:action="@{/askboards}" method="post">
+            
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: bold;">제목</label>
+                <!-- name 속성값은 AskboardVO의 필드명(title)과 똑같이 맞춰야 자동으로 데이터가 들어갑니다 -->
+                <input type="text" name="title" required placeholder="제목을 입력하세요." 
+                       style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+            </div>
+            
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: bold;">내용</label>
+                <!-- name 속성값은 AskboardVO의 필드명(content)과 똑같이 맞춥니다 -->
+                <textarea name="content" required placeholder="문의하실 내용을 입력하세요." rows="10"
+                          style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; resize: vertical;"></textarea>
+            </div>
+
+            <!-- 하단 버튼 영역 -->
+            <div class="btn-area" style="text-align: right; margin-top: 20px;">
+                <!-- type="button"은 자바스크립트로 취소 처리를 하기 위함입니다 -->
+                <button type="button" class="action-btn delete-btn" onclick="location.href='/askboards'" style="margin-right: 5px;">
+                    취소
+                </button>
+                <!-- type="submit" 버튼을 누르면 form 안의 데이터가 서버로 날아갑니다 -->
+                <button type="submit" class="write-btn">
+                    저장하기
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- 하단 푸터 레이아웃 유지 -->
+    <div th:replace="layout/footer :: footerFragment"></div>
+
+</body>
+
+</html>

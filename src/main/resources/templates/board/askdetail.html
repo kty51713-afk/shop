@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>문의글 상세 보기</title>
+
+    <!-- 기존 스타일시트 구조 동일하게 유지 -->
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/board.css}">
+</head>
+
+<body>
+
+    <!-- 상단 헤더 레이아웃 유지 -->
+    <div th:replace="layout/header :: headerFragment"></div>
+
+    <div class="container">
+        
+        <div class="top-area">
+            <h2>문의내용 확인</h2>
+        </div>
+        
+        <!-- 상세 내용을 테이블 형태로 깔끔하게 출력 -->
+        <table class="detail-table" style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+            <tbody>
+                <tr style="border-bottom: 1px solid #ddd;">
+                    <th style="width: 15%; padding: 12px; background-color: #f9f9f9; text-align: left; font-weight: bold;">글 번호</th>
+                    <td style="padding: 12px;" th:text="${askboard.id}"></td>
+                </tr>
+                <tr style="border-bottom: 1px solid #ddd;">
+                    <th style="padding: 12px; background-color: #f9f9f9; text-align: left; font-weight: bold;">등록일시</th>
+                    <td style="padding: 12px;" th:text="${#temporals.format(askboard.createdDate, 'yyyy-MM-dd HH:mm:ss')}"></td>
+                </tr>
+                <tr style="border-bottom: 1px solid #ddd;">
+                    <th style="padding: 12px; background-color: #f9f9f9; text-align: left; font-weight: bold;">문의 제목</th>
+                    <td style="padding: 12px; font-weight: bold;" th:text="${askboard.title}"></td>
+                </tr>
+                <tr>
+                    <th style="padding: 12px; background-color: #f9f9f9; text-align: left; font-weight: bold; vertical-align: top;">문의 내용</th>
+                    <!-- 내용이 길거나 줄바꿈이 있을 수 있으므로 style="white-space: pre-wrap;" 처리 -->
+                    <td style="padding: 12px; min-height: 200px; vertical-align: top; white-space: pre-wrap;" th:text="${askboard.content}"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- 하단 버튼 영역 -->
+        <div class="btn-area" style="text-align: right; margin-top: 20px;">
+            <!-- 목록으로 돌아가는 버튼 -->
+            <button type="button" class="write-btn" onclick="location.href='/askboards'">
+                목록으로
+            </button>
+        </div>
+
+    </div>
+
+    <!-- 하단 푸터 레이아웃 유지 -->
+    <div th:replace="layout/footer :: footerFragment"></div>
+
+</body>
+
+</html>

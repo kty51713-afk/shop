@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>문의 게시판</title>
+
+    <!-- 기존 스타일시트 그대로 유지 -->
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/board.css}">
+</head>
+
+<body>
+
+    <!-- 상단 헤더 레이아웃 유지 -->
+    <div th:replace="layout/header :: headerFragment"></div>
+
+    <div class="container">
+
+        <div class="top-area">
+
+            <h2>문의 게시판</h2>
+            
+            <!-- 문의글 작성 페이지로 이동하는 버튼 (경로는 설계에 맞게 변경 가능) -->
+            <button class="write-btn" onclick="location.href='/askboards/write'">
+                문의하기
+            </button>
+
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>번호</th>
+                    <th>제목</th>
+                    <th>작성날짜</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- 
+                  컨트롤러에서 넘겨줄 새 리스트 이름: askboards
+                  반복문 돌면서 하나씩 꺼낼 변수 이름: askboard
+                -->
+                <tr th:each="askboard : ${askboards}">
+                    <!-- 문의글 번호 -->
+                    <td th:text="${askboard.id}"></td>
+                    
+                    <!-- 문의글 제목 -->
+                    <td>
+                    <!-- 경로 표현식 @{...}을 사용하여 상세 페이지 주소를 동적으로 생성합니다 -->
+                        <a th:href="@{/askboards/detail/{id}(id=${askboard.id})}" th:text="${askboard.title}"></a>
+                    </td>
+                    
+                    <!-- 문의글 작성날짜 (T 제거 포맷 적용) -->
+                    <td th:text="${#temporals.format(askboard.createdDate, 'yyyy-MM-dd HH:mm:ss')}"></td>
+                </tr>
+                
+                <!-- 만약 게시글이 하나도 없을 때 보여줄 예외 처리 (선택사항) -->
+                <tr th:if="${#lists.isEmpty(askboards)}">
+                    <td colspan="3" style="text-align: center; padding: 20px;">등록된 문의글이 없습니다.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- 페이징 영역 유지 -->
+        <div class="paging">
+            <a href="#">이전</a>
+            <a href="#" class="active">1</a>
+            <a href="#">2</a>
+            <a href="#">3</a>
+            <a href="#">다음</a>
+        </div>
+
+    </div>
+
+    <!-- 하단 푸터 레이아웃 유지 -->
+    <div th:replace="layout/footer :: footerFragment"></div>
+
+</body>
+
+</html>
