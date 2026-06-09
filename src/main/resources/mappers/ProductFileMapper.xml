@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.human.shop.mapper.ProductFileMapper">
+
+    <insert id="insertFile">
+         INSERT INTO product_file 
+         (pro_id, original_name, saved_name, file_path, file_size)
+         VALUES (
+            #{proId},
+            #{originalName},
+            #{savedName},
+            #{filePath},
+            #{fileSize})
+    </insert>
+
+    <select id="findByProductId"
+            resultType="com.human.shop.vo.ProductFileVO">
+        select *
+        from product_file
+        where pro_id=#{proId}
+        order by pro_id desc
+    </select>
+
+
+
+</mapper>

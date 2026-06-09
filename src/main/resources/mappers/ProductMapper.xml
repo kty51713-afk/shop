@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.human.shop.mapper.ProductMapper">
+
+    <insert id="insertProduct"
+            parameterType="com.human.shop.vo.ProductVO"
+            useGeneratedKeys="true"
+            keyProperty="proId">
+        insert into product(pro_name,pro_des,pro_cnt,pro_reg_date)
+        values(
+            #{proName},
+            #{proDes},
+            #{proCnt},
+            NOW()
+        )
+    </insert>
+
+    <select id="getProductlist" resultType="com.human.shop.vo.ProductVO">
+        select p.pro_id,
+		p.pro_name,
+		p.pro_des,
+		p.pro_cnt,
+		p.pro_reg_date,
+		f.id
+        from product p left join product_file f on p.pro_id = f.pro_id
+        LIMIT #{offset}, #{size}
+    </select>
+
+
+
+    <select id="getcount"
+            resultType="int">
+        select count(*)
+        from product
+    </select>
+
+    <delete id="deleteProduct"
+            parameterType="int">
+        delete from product
+        where pro_id=#{id}
+    </delete>
+
+    <!--하나만 쏙 가져가버리기-->
+    <select id="selectbyid"
+            parameterType="int">
+        select * from product
+        where pro_id=#{id}
+    </select>
+
+    <update id="updateProduct"
+            parameterType="com.human.shop.vo.ProductVO">
+        update product
+        set
+            pro_name=#{proName},
+            pro_des=#{proDes},
+            pro_cnt=#{proCnt}
+        where pro_id=#{proId}
+    </update>
+</mapper>
+        

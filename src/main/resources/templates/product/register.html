@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>신규 상품 등록</title>
+    <style>
+        /* 기본 바디 스타일 (메인 및 목록 페이지와 통일) */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            color: #222222;
+        }
+
+        /* 메인 컨테이너 */
+        .admin-container {
+            max-width: 600px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        /* 타이틀 영역 */
+        .admin-header {
+            border-bottom: 2px solid #222222;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .admin-header h2 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: bold;
+            color: #222222;
+        }
+
+        /* 회원가입 모달창 스타일을 차용한 정갈한 폼 스타일 */
+        .register-form {
+            width: 100%;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #222222;
+        }
+
+        /* 입력 창 스타일 (글자 수 제한 속성 반영) */
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cccccc;
+            box-sizing: border-box;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-group input:focus, 
+        .form-group textarea:focus {
+            border-color: #222222;
+            outline: none;
+        }
+
+        /* 📸 [추가] 파일 등록 창 전용 스타일 */
+        .form-group input[type="file"] {
+            padding: 10px;
+            background-color: #f9f9f9;
+            cursor: pointer;
+        }
+
+        .form-group p.helper-text {
+            margin: 5px 0 0 0;
+            font-size: 12px;
+            color: #888888;
+        }
+
+        /* 하단 버튼 영역 */
+        .btn-group {
+            margin-top: 30px;
+            display: flex;
+            gap: 10px;
+        }
+
+        /* 기존 헤더의 감성을 살린 버튼 제어 */
+        .btn-black {
+            flex: 2;
+            background-color: #222222;
+            color: #ffffff;
+            border: 1px solid #222222;
+            padding: 14px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            transition: background-color 0.2s;
+        }
+
+        .btn-black:hover {
+            background-color: #444444;
+            border-color: #444444;
+        }
+
+        .btn-cancel {
+            flex: 1;
+            background-color: #ffffff;
+            color: #222222;
+            border: 1px solid #cccccc;
+            padding: 14px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-cancel:hover {
+            border-color: #222222;
+            background-color: #f4f4f4;
+        }
+    </style>
+</head>
+<body>
+
+<div class="admin-container">
+    
+    <!-- 상단 타이틀 -->
+    <div class="admin-header">
+        <div>
+            <h2>신규 상품 등록</h2>
+        </div>
+    </div>
+    
+    <!-- 💡 수정 포인트 1: 파일(바이너리 데이터) 전송을 위해 enctype="multipart/form-data" 필수 추가 -->
+    <form th:action="@{/product/register}" method="post" enctype="multipart/form-data" class="register-form">
+        
+        <!-- [pro_name] 상품명 입력 (varchar(10) 제약 반영) -->
+        <div class="form-group">
+            <label for="proName">상품명</label>
+            <input type="text" id="proName" name="proName" maxlength="10" placeholder="상품명을 입력하세요 (최대 10자)" required>
+            <p class="helper-text">최대 10자까지 입력 가능합니다.</p>
+        </div>
+        
+        <!-- [pro_des] 상품 설명 입력 (varchar(50) 제약 반영) -->
+        <div class="form-group">
+            <label for="proDes">상품 설명</label>
+            <textarea id="proDes" name="proDes" rows="4" maxlength="50" placeholder="상품에 대한 상세 설명을 입력하세요 (최대 50자)" required></textarea>
+            <p class="helper-text">최대 50자까지 입력 가능합니다.</p>
+        </div>
+        
+        <!-- [pro_cnt] 현재 재고 수량 입력 (int 제약 반영) -->
+        <div class="form-group">
+            <label for="proCnt">초기 재고 수량</label>
+            <input type="number" id="proCnt" name="proCnt" min="0" placeholder="0" required>
+            <p class="helper-text">0 이상의 숫자만 입력할 수 있습니다.</p>
+        </div>
+
+        <!-- 💡 수정 포인트 2: 다중 상품 이미지를 등록할 수 있는 파일 선택 양식 추가 -->
+        <div class="form-group">
+            <label for="files">상품 이미지 첨부</label>
+            <!-- multiple 속성을 주어 컨트롤러에서 MultipartFile[] 배열 형태로 여러 파일을 받을 수 있게 합니다 -->
+            <input type="file" id="files" name="files" multiple accept="image/*">
+            <p class="helper-text">상품에 표시할 이미지를 여러 개 선택할 수 있습니다. (이미지 파일만 첨부 가능)</p>
+        </div>
+        
+        <!-- 하단 액션 버튼 그룹 -->
+        <div class="btn-group">
+            <a th:href="@{/product/list}" class="btn-cancel">취소</a>
+            <button type="submit" class="btn-black">상품 등록하기</button>
+        </div>
+        
+    </form>
+</div>
+
+</body>
+</html>
